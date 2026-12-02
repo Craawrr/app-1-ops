@@ -1,0 +1,12 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Odprawa') {
+            steps {
+                powershell './steam/odprawa.ps1'
+                archiveArtifacts artifacts: 'odprawa.txt', fingerprint: true
+            }
+        }
+    }
+}
